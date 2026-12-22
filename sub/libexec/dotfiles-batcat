@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Usage: dotfiles batcat prep
+
+# Provide dotfiles completions
+if [ "$1" = "--complete" ]; then
+    echo "prep"
+    exit 0
+fi
+
+function batcat-run() {
+    command=$1
+
+    case $command in
+        prep)
+            sudo apt-get install bat -y
+            ;;
+        *)
+            exec dotfiles help batcat
+            ;;
+    esac
+}
+
+batcat-run $*
