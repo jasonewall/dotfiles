@@ -61,7 +61,7 @@ function install_feature() {
     done
   fi
 
-  local feature_init_file=$_DOTFILES_ROOT/../dotfiles/dotfiles-$feature
+  local feature_init_file=$_DOTFILES_ROOT/../dotfiles/dotfiles-*$feature
   if [ -f $feature_init_file ]; then
     cp $feature_init_file ~/.dotfiles
   fi
