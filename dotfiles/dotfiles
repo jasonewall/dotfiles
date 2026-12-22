@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 
-for feature in ; do
-    if [ -f ~/.dotfiles/dotfiles-$feature ]; then
-        source ~/.dotfiles/dotfiles-$feature
-    fi
+function installed-features() {
+    ls ~/.dotfiles/dotfiles-* | sed 's/.*dotfiles-//'
+}
+
+for feature in $(installed-features); do
+    source ~/.dotfiles/dotfiles-$feature
 done
